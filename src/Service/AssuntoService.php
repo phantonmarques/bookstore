@@ -9,6 +9,9 @@ readonly class AssuntoService
 {
     public function __construct(private AssuntoRepositoryInterface $assuntoRepository) {}
 
+    /**
+     * @return array<Assunto>
+     */
     public function listar(): array
     {
         return $this->assuntoRepository->listar();

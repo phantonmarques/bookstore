@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Contract\LivroRepositoryInterface;
 use App\Entity\Livro;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -23,7 +24,7 @@ class LivroRepository extends ServiceEntityRepository implements LivroRepository
             ->where('livro.titulo = :titulo')
             ->setParameter('titulo', $titulo)
             ->getQuery()
-            ->getOneOrNullResult();
+            ->getOneOrNullResult(Query::HYDRATE_OBJECT);
     }
 
     public function listar(): array

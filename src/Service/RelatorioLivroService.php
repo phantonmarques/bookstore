@@ -21,8 +21,12 @@ final class RelatorioLivroService
         try {
             $autores = [];
 
-            foreach ($this->repository->listarPorAutor() ?? [] as $registro) {
-                $autorId = (int) $registro['autor_id'];
+            foreach ($this->repository->listarPorAutor() as $registro) {
+                $autorId = $registro['autor_id'];
+
+                if (!is_int($autorId)) {
+                    throw new \RuntimeException('Author não identificado.');
+                }
 
                 if (!isset($autores[$autorId])) {
                     $autores[$autorId] = [

@@ -9,6 +9,9 @@ readonly class AutorService
 {
     public function __construct(private AutorRepositoryInterface $autorRepository) {}
 
+    /**
+     * @return array<Autor>
+     */
     public function listar(): array
     {
         return $this->autorRepository->listar();

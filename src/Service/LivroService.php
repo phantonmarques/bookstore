@@ -9,6 +9,9 @@ readonly class LivroService
 {
     public function __construct(private LivroRepositoryInterface $livroRepository) {}
 
+    /**
+     * @return array<Livro>
+     */
     public function listar(): array
     {
         return $this->livroRepository->listar();
